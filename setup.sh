@@ -26,7 +26,8 @@ echo "📦 Creating temporary React Native project..."
 TEMP_DIR="QuickTaskTemp_$(date +%s)"
 
 # Initialize a temporary React Native project
-npx react-native init "$TEMP_DIR" --template react-native-template-typescript --skip-install
+# TypeScript is default in RN 0.71+, so no template needed
+npx @react-native-community/cli init "$TEMP_DIR" --skip-install --version 0.73.2
 
 if [ ! -d "$TEMP_DIR/ios" ] || [ ! -d "$TEMP_DIR/android" ]; then
     echo "❌ Error: Failed to create native folders"
